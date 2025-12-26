@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goHome()" class="back-button">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+        Retour
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mode Révision</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Bloc quand il y a des cartes -->
+<ion-content class="ion-padding" *ngIf="cards.length > 0">
+
+  <!-- Indicateur de progression -->
+  <div class="progress-indicator">
+    Carte {{ currentIndex + 1 }} sur {{ cards.length }}
+  </div>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ cards[currentIndex].title }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><b>Question :</b> {{ cards[currentIndex].question }}</p>
+
+      <div *ngIf="showAnswer" class="answer">
+        <ion-note color="success"><b>Réponse :</b> {{ cards[currentIndex].answer }}</ion-note>
+      </div>
+
+      <ion-button expand="block" (click)="toggleAnswer()">
+        {{ showAnswer ? 'Cacher la réponse' : 'Afficher la réponse' }}
+      </ion-button>
+
+      <ion-button expand="block" color="success" (click)="nextCard()">
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        Suivant
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<!-- Bloc quand il n'y a pas de cartes -->
+<ion-content *ngIf="cards.length === 0">
+  <ion-text color="medium">
+    <p class="ion-text-center">Aucune carte trouvée 😅</p>
+  </ion-text>
+</ion-content>

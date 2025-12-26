@@ -1,0 +1,7 @@
+{
+  "name": "flashcardFront",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

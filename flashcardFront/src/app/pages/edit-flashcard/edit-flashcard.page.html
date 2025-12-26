@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="Retour"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Modifier la carte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-container">
+    <ion-item>
+      <ion-label position="floating">Titre</ion-label>
+      <ion-input [(ngModel)]="card.title" placeholder="Entrez le titre de la carte"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Question</ion-label>
+      <ion-input [(ngModel)]="card.question" placeholder="Entrez la question"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Réponse</ion-label>
+      <ion-textarea
+        rows="4"
+        [(ngModel)]="card.answer"
+        placeholder="Entrez la réponse détaillée"
+        auto-grow="true">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Catégorie</ion-label>
+      <ion-input [(ngModel)]="card.category" placeholder="Ex: Mathématiques, Histoire, etc."></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="updateCard()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Enregistrer les modifications
+    </ion-button>
+  </div>
+</ion-content>

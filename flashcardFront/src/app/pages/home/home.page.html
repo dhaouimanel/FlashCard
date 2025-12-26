@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Flashcards</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Boutons principaux -->
+  <ion-button expand="block" class="btn-add" (click)="openAddModal()">
+    ➕ Ajouter une carte
+  </ion-button>
+
+  <ion-button expand="block" (click)="goToQuiz()" color="tertiary">
+    🎯 Mode Révision
+  </ion-button>
+
+  <!-- Filtre par catégorie -->
+  <ion-item>
+    <ion-label>Filtrer par catégorie</ion-label>
+    <ion-select [(ngModel)]="selectedCategory" (ionChange)="filterCards()">
+      <ion-select-option value="">Toutes</ion-select-option>
+      <ion-select-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- Barre de recherche -->
+  <ion-searchbar
+    placeholder="Rechercher par titre ou catégorie..."
+    [(ngModel)]="searchText"
+    (ionInput)="filterCards()">
+  </ion-searchbar>
+
+  <!-- Grille de cartes modernes -->
+  <div class="cards-grid">
+    <ion-card *ngFor="let c of filteredCards" class="flashcard">
+
+      <!-- Zone cliquable pour éditer -->
+      <div class="card-clickable" (click)="goToEdit(c._id)">
+        <!-- Header de la carte avec gradient -->
+        <div class="card-header">
+          <ion-icon name="flash-outline" class="card-icon"></ion-icon>
+          <h2 class="card-title">{{ c.title }}</h2>
+        </div>
+
+        <!-- Contenu de la carte -->
+        <div class="card-content">
+          <div class="question-section">
+            <ion-icon name="help-circle-outline" class="section-icon"></ion-icon>
+            <div>
+              <strong>Question :</strong>
+              <p>{{ c.question }}</p>
+            </div>
+          </div>
+
+          <div class="answer-section">
+            <ion-icon name="checkmark-circle-outline" class="section-icon"></ion-icon>
+            <div>
+              <strong>Réponse :</strong>
+              <p>{{ c.answer }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions en bas -->
+      <div class="card-actions">
+        <ion-button fill="clear" color="medium" size="small" (click)="goToEdit(c._id)">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="danger" size="small" (click)="deleteCard(c._id)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+
+    </ion-card>
+
+    <!-- État vide -->
+    <ion-card *ngIf="filteredCards.length === 0" class="empty-state">
+      <div class="empty-content">
+        <ion-icon name="documents-outline" class="empty-icon"></ion-icon>
+        <h3>Aucune carte trouvée</h3>
+        <p>{{ searchText ? 'Essayez un autre mot-clé' : 'Créez votre première carte !' }}</p>
+        <ion-button expand="block" color="success" (click)="openAddModal()" *ngIf="!searchText">
+          ➕ Créer ma première carte
+        </ion-button>
+      </div>
+    </ion-card>
+  </div>
+</ion-content>
+

@@ -1,0 +1,160 @@
+<ion-header>
+  <ion-toolbar class="add-header">
+    <ion-buttons slot="start">
+      <ion-button (click)="close()" fill="clear" class="btn-back">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">
+      <span class="title-icon">✨</span>
+      {{ card._id ? 'Modifier la carte' : 'Nouvelle carte' }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" fill="clear" class="btn-close">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="add-card-content">
+  <div class="container">
+    <!-- Carte flottante avec effet glass -->
+    <div class="glass-card">
+      <div class="card-header">
+        <div class="card-icon">📝</div>
+        <h2 class="card-subtitle">Remplissez les informations de votre flashcard</h2>
+      </div>
+
+      <div class="form-container">
+        <!-- Titre -->
+        <div class="form-group floating-group">
+          <ion-icon name="pricetag-outline" class="form-icon"></ion-icon>
+          <div class="floating-label">
+            <label>Titre de la carte</label>
+            <ion-input
+              class="modern-input"
+              [(ngModel)]="card.title"
+              placeholder="Entrez un titre descriptif"
+              clearInput>
+            </ion-input>
+          </div>
+          <div class="input-hint">Ex: "Capital de la France"</div>
+        </div>
+
+        <!-- Question -->
+        <div class="form-group floating-group">
+          <ion-icon name="help-circle-outline" class="form-icon"></ion-icon>
+          <div class="floating-label">
+            <label>Question</label>
+            <ion-textarea
+              class="modern-textarea"
+              [(ngModel)]="card.question"
+              autoGrow="true"
+              placeholder="Posez votre question ici"
+              rows="2">
+            </ion-textarea>
+          </div>
+          <div class="input-hint">Soyez clair et précis</div>
+        </div>
+
+        <!-- Réponse -->
+        <div class="form-group floating-group">
+          <ion-icon name="checkmark-circle-outline" class="form-icon"></ion-icon>
+          <div class="floating-label">
+            <label>Réponse</label>
+            <ion-textarea
+              class="modern-textarea answer-field"
+              [(ngModel)]="card.answer"
+              autoGrow="true"
+              placeholder="Entrez la réponse correcte"
+              rows="3">
+            </ion-textarea>
+          </div>
+          <div class="input-hint">Développez votre réponse si nécessaire</div>
+        </div>
+
+        <!-- Catégorie existante -->
+<div class="form-group floating-group">
+  <ion-icon name="folder-outline" class="form-icon"></ion-icon>
+  <div class="floating-label">
+    <label>Catégorie</label>
+    <ion-select
+      class="modern-select"
+      [(ngModel)]="card.category"
+      placeholder="Sélectionnez une catégorie"
+      interface="popover">
+      <ion-select-option *ngFor="let cat of categories" [value]="cat">
+        <div class="category-option">
+          <ion-icon name="bookmark-outline" class="option-icon"></ion-icon>
+          <span>{{ cat }}</span>
+        </div>
+      </ion-select-option>
+    </ion-select>
+  </div>
+  <div class="input-hint">Organisez vos cartes par thème</div>
+</div>
+
+<!-- Ajouter une nouvelle catégorie -->
+<div class="form-group floating-group">
+  <ion-input [(ngModel)]="newCategory"  class="new-category-input"  placeholder="Ajouter une nouvelle catégorie"></ion-input>
+  <ion-button expand="block" (click)="addCategory()">➕ Ajouter</ion-button>
+</div>
+
+        <!-- Actions -->
+        <div class="actions-group">
+          <ion-button expand="block" class="btn-save" (click)="addCard()">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{ card._id ? 'Mettre à jour' : 'Créer la carte' }}
+          </ion-button>
+
+          <ion-button expand="block" fill="clear" class="btn-cancel" (click)="close()">
+            <ion-icon name="close-outline" slot="start"></ion-icon>
+            Annuler
+          </ion-button>
+        </div>
+
+        <!-- Indicateur de caractères -->
+        <div class="char-counter" *ngIf="card.question || card.answer">
+          <div class="counter-item">
+            <span class="counter-label">Question:</span>
+            <span class="counter-value">{{ (card.question || '').length }}/500</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-label">Réponse:</span>
+            <span class="counter-value">{{ (card.answer || '').length }}/1000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exemple de carte (prévisualisation) -->
+    <div class="preview-card" *ngIf="card.title || card.question">
+      <h3 class="preview-title">
+        <ion-icon name="eye-outline" class="preview-icon"></ion-icon>
+        Aperçu de votre carte
+      </h3>
+
+      <div class="preview-content">
+        <div class="preview-header">
+          <span class="preview-category" *ngIf="card.category">{{ card.category }}</span>
+          <h4 class="preview-card-title">{{ card.title || 'Sans titre' }}</h4>
+        </div>
+
+        <div class="preview-section">
+          <strong>Q:</strong>
+          <p>{{ card.question || 'Aucune question définie' }}</p>
+        </div>
+
+        <div class="preview-section answer-preview">
+          <strong>R:</strong>
+          <p>{{ card.answer || 'Aucune réponse définie' }}</p>
+        </div>
+
+        <div class="preview-footer">
+          <small>Appuyez sur la carte pour révéler la réponse pendant la révision</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
